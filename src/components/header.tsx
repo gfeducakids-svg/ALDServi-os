@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { User, ChevronDown, Menu } from 'lucide-react';
+import { User, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import {
@@ -8,6 +8,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { ThemeToggle } from './ui/theme-toggle';
 
 export function Header() {
   return (
@@ -20,6 +21,7 @@ export function Header() {
             width={100}
             height={40}
             className="h-auto w-auto"
+            style={{ filter: 'invert(1)' }}
           />
         </Link>
         <nav className="hidden items-center gap-4 text-sm lg:flex lg:gap-6">
@@ -65,6 +67,7 @@ export function Header() {
                 </DropdownMenuContent>
             </DropdownMenu>
           </nav>
+          <ThemeToggle />
           <Button variant="ghost" size="icon" asChild>
             <Link href="/profile">
               <User className="h-5 w-5" />
