@@ -11,9 +11,9 @@ export function Header() {
           <Image 
             src="https://i.imgur.com/PFwkjty.jpeg" 
             alt="ALD - Presença Digital Inteligente Logo"
-            width={200}
+            width={120}
             height={40}
-            className="h-auto"
+            className="h-auto w-auto"
           />
         </Link>
         <nav className="flex items-center gap-4 text-sm lg:gap-6">
