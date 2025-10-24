@@ -42,6 +42,9 @@ export function Header() {
               <DropdownMenuItem asChild>
                 <Link href="/book">Fale conosco</Link>
               </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="/faq">FAQ</Link>
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </nav>
@@ -63,6 +66,9 @@ export function Header() {
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                     <Link href="/book">Fale conosco</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/faq">FAQ</Link>
                 </DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>
