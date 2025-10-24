@@ -148,11 +148,6 @@ export default function Home() {
           />
         </section>
 
-        {/* Contact Section */}
-        <section id="fale-conosco">
-          <ContactForm />
-        </section>
-
         {/* AI Recommendation Tool Section */}
         <section>
           <RecommendationTool />
