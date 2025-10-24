@@ -73,8 +73,8 @@ export default function Home() {
       <ContainerScroll
         titleComponent={
           <>
-            <h1 className="text-6xl md:text-8xl lg:text-9xl relative z-10 p-2 leading-tight uppercase">
-              <TextShimmer className="dark:[--base-color:theme(colors.white)] [--base-gradient-color:theme(colors.primary)]">
+            <h1 className="text-6xl md:text-8xl lg:text-9xl relative z-10 p-2 leading-tight uppercase font-headline">
+              <TextShimmer className="text-white [--base-gradient-color:theme(colors.primary)]">
                 ALD Presença Digital Inteligente
               </TextShimmer>
             </h1>
