@@ -4,10 +4,8 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ServiceCard } from '@/components/service-card';
 import { services } from '@/lib/data';
 import { ContainerScroll } from '@/components/ui/container-scroll-animation';
-import { RecommendationTool } from '@/components/recommendation-tool';
 import { FAQSection } from '@/components/faq-section';
 import { Pricing, PricingPlan } from '@/components/pricing';
-import ContactForm from '@/components/contact-form';
 
 const pricingPlans: PricingPlan[] = [
   {
@@ -146,11 +144,6 @@ export default function Home() {
             title="Nossos Combos"
             description="Pacotes completos para transformar sua presença digital de uma vez por todas."
           />
-        </section>
-
-        {/* AI Recommendation Tool Section */}
-        <section>
-          <RecommendationTool />
         </section>
 
         {/* FAQ Section */}
