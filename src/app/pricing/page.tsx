@@ -48,15 +48,11 @@ const pricingPlans: PricingPlan[] = [
     yearlyPrice: "",
     period: "",
     features: [
-        "Tudo no plano Completo",
-        "Pacotes para equipes",
-        "Serviços personalizados",
-        "Gerente de contas dedicado",
-        "Faturamento customizado",
+        "Fazemos um preço especial para você com os serviços que você deseja!",
     ],
     description: "Soluções sob medida para sua empresa ou eventos especiais.",
-    buttonText: "Contatar Vendas",
-    href: "/#fale-conosco",
+    buttonText: "Ir para o WhatsApp",
+    href: "https://wa.me/5511999999999",
     isPopular: false,
   },
 ];
