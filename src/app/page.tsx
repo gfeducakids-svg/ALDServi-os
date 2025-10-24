@@ -8,44 +8,12 @@ import { RecommendationTool } from '@/components/recommendation-tool';
 import { ContainerScroll } from '@/components/ui/container-scroll-animation';
 
 export default function Home() {
-  const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
   const featuredServices = services.slice(0, 3);
   const scrollAnimationImage = PlaceHolderImages.find(p => p.id === 'dashboard-preview');
 
 
   return (
     <div className="flex flex-col">
-      {/* Hero Section */}
-      <section className="relative h-[70vh] min-h-[500px] w-full flex items-center justify-center text-center text-white">
-        {heroImage && (
-          <Image
-            src={heroImage.imageUrl}
-            alt={heroImage.description}
-            fill
-            priority
-            className="object-cover"
-            data-ai-hint={heroImage.imageHint}
-          />
-        )}
-        <div className="absolute inset-0 bg-black/60" />
-        <div className="relative z-10 p-4 animate-fade-in-up">
-          <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl tracking-tight" style={{textShadow: '0 2px 4px rgba(0,0,0,0.5)'}}>
-            Vivencie o Luxo Atemporal
-          </h1>
-          <p className="mt-4 max-w-2xl mx-auto text-lg md:text-xl text-white/90">
-            Descubra nossos serviços exclusivos projetados para o conhecedor moderno.
-          </p>
-          <div className="mt-8 flex justify-center gap-4">
-            <Button size="lg" asChild>
-              <Link href="/services">Explorar Serviços</Link>
-            </Button>
-            <Button size="lg" variant="outline" asChild className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-              <Link href="/book">Agende um Horário</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
       {/* Scroll Animation Section */}
       <section>
         <ContainerScroll
