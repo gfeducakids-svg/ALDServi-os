@@ -12,12 +12,12 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const RecommendationsFromPromptInputSchema = z.object({
-  prompt: z.string().describe('A description of the user needs or desires.'),
+  prompt: z.string().describe('Uma descrição das necessidades ou desejos do usuário.'),
 });
 export type RecommendationsFromPromptInput = z.infer<typeof RecommendationsFromPromptInputSchema>;
 
 const RecommendationsFromPromptOutputSchema = z.object({
-  recommendations: z.array(z.string()).describe('An array of service recommendations.'),
+  recommendations: z.array(z.string()).describe('Uma lista de recomendações de serviços.'),
 });
 export type RecommendationsFromPromptOutput = z.infer<typeof RecommendationsFromPromptOutputSchema>;
 
@@ -31,12 +31,12 @@ const prompt = ai.definePrompt({
   name: 'recommendationsFromPromptPrompt',
   input: {schema: RecommendationsFromPromptInputSchema},
   output: {schema: RecommendationsFromPromptOutputSchema},
-  prompt: `You are a service recommendation expert for Golden Era Services.
+  prompt: `Você é um especialista em recomendação de serviços para a Golden Era Services.
 
-  Based on the user's description of their needs and desires, recommend relevant services.
-  Return an array of service recommendations. The service recommendations should be tailored to the user's prompt.
+  Com base na descrição das necessidades e desejos do usuário, recomende serviços relevantes.
+  Retorne uma lista de recomendações de serviços. As recomendações de serviço devem ser adaptadas ao prompt do usuário.
 
-  User prompt: {{{prompt}}} `,
+  Prompt do usuário: {{{prompt}}} `,
 });
 
 const recommendationsFromPromptFlow = ai.defineFlow(

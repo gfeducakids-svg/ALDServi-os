@@ -2,24 +2,24 @@ import { Pricing, PricingPlan } from "@/components/pricing";
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Pricing | Golden Era Services',
-  description: 'Choose a plan that fits your needs and budget.',
+  title: 'Preços | Golden Era Services',
+  description: 'Escolha um plano que se ajuste às suas necessidades e orçamento.',
 };
 
 const pricingPlans: PricingPlan[] = [
   {
-    name: "Classic",
+    name: "Clássico",
     price: "75",
     yearlyPrice: "60",
-    period: "per month",
+    period: "por mês",
     features: [
-      "Access to all standard services",
-      "Priority booking",
-      "Monthly style consultation",
-      "10% off product purchases",
+      "Acesso a todos os serviços padrão",
+      "Agendamento prioritário",
+      "Consulta de estilo mensal",
+      "10% de desconto em compras de produtos",
     ],
-    description: "Perfect for maintaining your signature look.",
-    buttonText: "Choose Classic",
+    description: "Perfeito para manter seu visual exclusivo.",
+    buttonText: "Escolher Clássico",
     href: "/book",
     isPopular: false,
   },
@@ -27,34 +27,34 @@ const pricingPlans: PricingPlan[] = [
     name: "Premium",
     price: "150",
     yearlyPrice: "120",
-    period: "per month",
+    period: "por mês",
     features: [
-      "Everything in Classic",
-      "Unlimited premium services",
-      "Guest pass twice a month",
-      "Exclusive access to new products",
-      "Personalized grooming plan"
+      "Tudo no plano Clássico",
+      "Serviços premium ilimitados",
+      "Passe de convidado duas vezes por mês",
+      "Acesso exclusivo a novos produtos",
+      "Plano de cuidados personalizado"
     ],
-    description: "The ultimate experience for the discerning gentleman.",
-    buttonText: "Choose Premium",
+    description: "A experiência definitiva para o cavalheiro exigente.",
+    buttonText: "Escolher Premium",
     href: "/book",
     isPopular: true,
   },
   {
-    name: "Enterprise",
-    price: "Contact Us",
+    name: "Corporativo",
+    price: "Contate-nos",
     yearlyPrice: "",
     period: "",
     features: [
-        "Everything in Premium",
-        "Corporate packages",
-        "On-site services for events",
-        "Dedicated account manager",
-        "Custom billing",
+        "Tudo no plano Premium",
+        "Pacotes corporativos",
+        "Serviços no local para eventos",
+        "Gerente de contas dedicado",
+        "Faturamento personalizado",
     ],
-    description: "Tailored solutions for your entire team or special events.",
-    buttonText: "Contact Sales",
-    href: "/contact", // Assuming a contact page exists or will be created
+    description: "Soluções sob medida para toda a sua equipe ou eventos especiais.",
+    buttonText: "Contatar Vendas",
+    href: "/contact", // Assumindo que uma página de contato existe ou será criada
     isPopular: false,
   },
 ];
@@ -64,8 +64,8 @@ export default function PricingPage() {
   return (
     <Pricing
       plans={pricingPlans}
-      title="Membership Tiers"
-      description="Join the club and enjoy exclusive benefits. We offer flexible plans to fit your lifestyle."
+      title="Níveis de Assinatura"
+      description="Junte-se ao clube e desfrute de benefícios exclusivos. Oferecemos planos flexíveis para se adequar ao seu estilo de vida."
     />
   );
 }

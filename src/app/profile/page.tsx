@@ -12,9 +12,9 @@ const mockUser = {
 }
 
 const mockBookings = [
-  { id: "B001", service: "The Gilded Cut", date: "2024-08-15", status: "Upcoming" },
-  { id: "B002", service: "The Sovereign Shave", date: "2024-07-20", status: "Completed" },
-  { id: "B003", service: "The Emperor's Package", date: "2024-06-01", status: "Completed" },
+  { id: "B001", service: "O Corte Dourado", date: "15/08/2024", status: "Próximo" },
+  { id: "B002", service: "A Barba Soberana", date: "20/07/2024", status: "Concluído" },
+  { id: "B003", service: "O Pacote do Imperador", date: "01/06/2024", status: "Concluído" },
 ];
 
 export default function ProfilePage() {
@@ -31,22 +31,22 @@ export default function ProfilePage() {
             <CardDescription>{mockUser.email}</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-2">
-            <Button variant="outline">Edit Profile</Button>
-            <Button variant="destructive">Logout</Button>
+            <Button variant="outline">Editar Perfil</Button>
+            <Button variant="destructive">Sair</Button>
           </CardContent>
         </Card>
 
         <Card className="flex-1 border-primary/20">
           <CardHeader>
-            <CardTitle className="font-headline text-2xl">My Bookings</CardTitle>
-            <CardDescription>Your history of appointments with us.</CardDescription>
+            <CardTitle className="font-headline text-2xl">Meus Agendamentos</CardTitle>
+            <CardDescription>Seu histórico de agendamentos conosco.</CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Service</TableHead>
-                  <TableHead>Date</TableHead>
+                  <TableHead>Serviço</TableHead>
+                  <TableHead>Data</TableHead>
                   <TableHead className="text-right">Status</TableHead>
                 </TableRow>
               </TableHeader>
@@ -56,7 +56,7 @@ export default function ProfilePage() {
                     <TableCell className="font-medium">{booking.service}</TableCell>
                     <TableCell>{booking.date}</TableCell>
                     <TableCell className="text-right">
-                      <Badge variant={booking.status === 'Upcoming' ? 'default' : 'secondary'}>
+                      <Badge variant={booking.status === 'Próximo' ? 'default' : 'secondary'}>
                         {booking.status}
                       </Badge>
                     </TableCell>
@@ -64,7 +64,7 @@ export default function ProfilePage() {
                 )) : (
                   <TableRow>
                     <TableCell colSpan={3} className="text-center text-muted-foreground">
-                      You have no bookings yet.
+                      Você ainda não tem agendamentos.
                     </TableCell>
                   </TableRow>
                 )}

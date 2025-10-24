@@ -12,12 +12,12 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const SummarizeServiceReviewsInputSchema = z.object({
-  serviceReviews: z.string().describe('The reviews of the service.'),
+  serviceReviews: z.string().describe('As avaliações do serviço.'),
 });
 export type SummarizeServiceReviewsInput = z.infer<typeof SummarizeServiceReviewsInputSchema>;
 
 const SummarizeServiceReviewsOutputSchema = z.object({
-  summary: z.string().describe('The summarized reviews of the service.'),
+  summary: z.string().describe('O resumo das avaliações do serviço.'),
 });
 export type SummarizeServiceReviewsOutput = z.infer<typeof SummarizeServiceReviewsOutputSchema>;
 
@@ -29,11 +29,11 @@ const prompt = ai.definePrompt({
   name: 'summarizeServiceReviewsPrompt',
   input: {schema: SummarizeServiceReviewsInputSchema},
   output: {schema: SummarizeServiceReviewsOutputSchema},
-  prompt: `You are an AI expert in summarizing service reviews.
+  prompt: `Você é um especialista em IA para resumir avaliações de serviços.
 
-  Summarize the following service reviews in a way that is easy to understand and identify areas for improvement.
+  Resuma as seguintes avaliações de serviço de uma forma que seja fácil de entender e identificar áreas para melhoria.
 
-  Service Reviews: {{{serviceReviews}}}`,
+  Avaliações do Serviço: {{{serviceReviews}}}`,
 });
 
 const summarizeServiceReviewsFlow = ai.defineFlow(

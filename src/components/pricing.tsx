@@ -31,8 +31,8 @@ interface PricingProps {
 
 export function Pricing({
   plans,
-  title = "Simple, Transparent Pricing",
-  description = "Choose the plan that works for you. All plans include access to our platform, lead generation tools, and dedicated support.",
+  title = "Preços Simples e Transparentes",
+  description = "Escolha o plano que funciona para você. Todos os planos incluem acesso à nossa plataforma, ferramentas de geração de leads e suporte dedicado.",
 }: PricingProps) {
   const [isMonthly, setIsMonthly] = useState(true);
   const isDesktop = useMediaQuery("(min-width: 768px)");
@@ -79,7 +79,7 @@ export function Pricing({
       </div>
 
       <div className="flex justify-center items-center mb-10">
-        <span className="mr-2 font-semibold">Monthly</span>
+        <span className="mr-2 font-semibold">Mensal</span>
         <Switch
           ref={switchRef as any}
           checked={!isMonthly}
@@ -87,7 +87,7 @@ export function Pricing({
           id="billing-switch"
         />
         <Label htmlFor="billing-switch" className="ml-2 font-semibold">
-          Annual billing <span className="text-primary">(Save 20%)</span>
+          Cobrança Anual <span className="text-primary">(Economize 20%)</span>
         </Label>
       </div>
 
@@ -144,7 +144,7 @@ export function Pricing({
               </div>
 
               <p className="text-xs leading-5 text-muted-foreground mt-2">
-                {isMonthly ? "billed monthly" : "billed annually"}
+                {isMonthly ? "cobrado mensalmente" : "cobrado anualmente"}
               </p>
 
               <ul className="mt-8 space-y-3 text-sm flex-grow">

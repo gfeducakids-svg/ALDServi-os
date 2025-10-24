@@ -12,7 +12,7 @@ import { getRecommendationsAction } from '@/app/actions';
 import { Wand2, Loader2 } from 'lucide-react';
 
 const FormSchema = z.object({
-  prompt: z.string().min(10, { message: 'Please describe your needs in a bit more detail.' }),
+  prompt: z.string().min(10, { message: 'Por favor, descreva suas necessidades com um pouco mais de detalhe.' }),
 });
 
 export function RecommendationTool() {
@@ -46,8 +46,8 @@ export function RecommendationTool() {
         <div className="flex items-center gap-3">
           <Wand2 className="h-8 w-8 text-primary" />
           <div>
-            <CardTitle className="font-headline text-2xl">Need a Recommendation?</CardTitle>
-            <CardDescription>Use our AI-powered tool to find the perfect service for you.</CardDescription>
+            <CardTitle className="font-headline text-2xl">Precisa de uma Recomendação?</CardTitle>
+            <CardDescription>Use nossa ferramenta de IA para encontrar o serviço perfeito para você.</CardDescription>
           </div>
         </div>
       </CardHeader>
@@ -59,10 +59,10 @@ export function RecommendationTool() {
               name="prompt"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Describe what you're looking for:</FormLabel>
+                  <FormLabel>Descreva o que você está procurando:</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="e.g., 'I have an important event and need to look my absolute best. My beard is a bit unruly.'"
+                      placeholder="ex: 'Tenho um evento importante e preciso estar no meu melhor. Minha barba está um pouco rebelde.'"
                       className="resize-none"
                       {...field}
                     />
@@ -75,17 +75,17 @@ export function RecommendationTool() {
               {isLoading ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Finding Services...
+                  Buscando Serviços...
                 </>
               ) : (
-                'Get Recommendations'
+                'Obter Recomendações'
               )}
             </Button>
           </form>
         </Form>
         {(recommendations.length > 0 || error) && (
           <div className="mt-6">
-            <h3 className="font-semibold mb-2 text-foreground/90">Our Suggestions:</h3>
+            <h3 className="font-semibold mb-2 text-foreground/90">Nossas Sugestões:</h3>
             {error && <p className="text-destructive text-sm">{error}</p>}
             {recommendations.length > 0 && (
               <ul className="list-disc list-inside space-y-1 rounded-md border border-border bg-background p-4">

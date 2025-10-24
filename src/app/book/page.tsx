@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import * as z from 'zod';
 import { format } from 'date-fns';
 import { Calendar as CalendarIcon } from 'lucide-react';
+import { ptBR } from 'date-fns/locale';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -18,10 +19,10 @@ import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 
 const bookingSchema = z.object({
-  name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
-  email: z.string().email({ message: 'Please enter a valid email address.' }),
-  serviceId: z.string({ required_error: 'Please select a service.' }),
-  bookingDate: z.date({ required_error: 'A date for your booking is required.' }),
+  name: z.string().min(2, { message: 'O nome deve ter pelo menos 2 caracteres.' }),
+  email: z.string().email({ message: 'Por favor, insira um endereço de e-mail válido.' }),
+  serviceId: z.string({ required_error: 'Por favor, selecione um serviço.' }),
+  bookingDate: z.date({ required_error: 'A data para o seu agendamento é obrigatória.' }),
 });
 
 export default function BookPage() {
@@ -38,8 +39,8 @@ export default function BookPage() {
   function onSubmit(values: z.infer<typeof bookingSchema>) {
     console.log(values);
     toast({
-      title: 'Booking Confirmed!',
-      description: `Thank you, ${values.name}. We've sent a confirmation to ${values.email}.`,
+      title: 'Agendamento Confirmado!',
+      description: `Obrigado, ${values.name}. Enviamos uma confirmação para ${values.email}.`,
     });
     form.reset();
   }
@@ -48,8 +49,8 @@ export default function BookPage() {
     <div className="container py-12 md:py-16">
       <Card className="max-w-2xl mx-auto border-primary/20">
         <CardHeader>
-          <CardTitle className="font-headline text-3xl md:text-4xl text-primary">Book Your Appointment</CardTitle>
-          <CardDescription>Reserve your time with us and step into a world of luxury.</CardDescription>
+          <CardTitle className="font-headline text-3xl md:text-4xl text-primary">Agende seu Horário</CardTitle>
+          <CardDescription>Reserve seu tempo conosco e entre em um mundo de luxo.</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -59,11 +60,11 @@ export default function BookPage() {
                 name="serviceId"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Service</FormLabel>
+                    <FormLabel>Serviço</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select a service" />
+                          <SelectValue placeholder="Selecione um serviço" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -83,7 +84,7 @@ export default function BookPage() {
                 name="bookingDate"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel>Date</FormLabel>
+                    <FormLabel>Data</FormLabel>
                     <Popover>
                       <PopoverTrigger asChild>
                         <FormControl>
@@ -91,7 +92,7 @@ export default function BookPage() {
                             variant={'outline'}
                             className={cn('w-full pl-3 text-left font-normal', !field.value && 'text-muted-foreground')}
                           >
-                            {field.value ? format(field.value, 'PPP') : <span>Pick a date</span>}
+                            {field.value ? format(field.value, 'PPP', { locale: ptBR }) : <span>Escolha uma data</span>}
                             <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                           </Button>
                         </FormControl>
@@ -103,6 +104,7 @@ export default function BookPage() {
                           onSelect={field.onChange}
                           disabled={(date) => date < new Date(new Date().setHours(0,0,0,0))}
                           initialFocus
+                          locale={ptBR}
                         />
                       </PopoverContent>
                     </Popover>
@@ -115,7 +117,7 @@ export default function BookPage() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Full Name</FormLabel>
+                    <FormLabel>Nome Completo</FormLabel>
                     <FormControl>
                       <Input placeholder="John Doe" {...field} />
                     </FormControl>
@@ -130,13 +132,13 @@ export default function BookPage() {
                   <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="your@email.com" {...field} />
+                      <Input placeholder="seu@email.com" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full">Confirm Booking</Button>
+              <Button type="submit" className="w-full">Confirmar Agendamento</Button>
             </form>
           </Form>
         </CardContent>

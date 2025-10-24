@@ -11,6 +11,6 @@ export async function getRecommendationsAction(prompt: string) {
     return result;
   } catch (error) {
     console.error(error);
-    return { recommendations: [], error: 'Failed to get recommendations.' };
+    return { recommendations: [], error: 'Falha ao obter recomendações.' };
   }
 }
