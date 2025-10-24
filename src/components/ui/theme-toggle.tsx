@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import { useTheme } from "next-themes"
 import { Moon, Sun } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -10,7 +11,17 @@ interface ThemeToggleProps {
 
 export function ThemeToggle({ className }: ThemeToggleProps) {
   const { resolvedTheme, setTheme } = useTheme()
+  const [mounted, setMounted] = React.useState(false)
+
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+  
   const isDark = resolvedTheme === "dark"
+
+  const toggleTheme = () => {
+    setTheme(isDark ? "light" : "dark")
+  }
 
   return (
     <div
@@ -21,7 +32,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
           : "bg-white border border-zinc-200",
         className
       )}
-      onClick={() => setTheme(isDark ? "light" : "dark")}
+      onClick={toggleTheme}
       role="button"
       tabIndex={0}
     >
@@ -34,7 +45,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
               : "transform translate-x-8 bg-gray-200"
           )}
         >
-          {isDark ? (
+          {mounted && (isDark ? (
             <Moon 
               className="w-4 h-4 text-white" 
               strokeWidth={1.5}
@@ -44,7 +55,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
               className="w-4 h-4 text-gray-700" 
               strokeWidth={1.5}
             />
-          )}
+          ))}
         </div>
         <div
           className={cn(
@@ -54,7 +65,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
               : "transform -translate-x-8"
           )}
         >
-          {isDark ? (
+          {mounted && (isDark ? (
             <Sun 
               className="w-4 h-4 text-gray-500" 
               strokeWidth={1.5}
@@ -64,7 +75,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
               className="w-4 h-4 text-black" 
               strokeWidth={1.5}
             />
-          )}
+          ))}
         </div>
       </div>
     </div>
