@@ -1,11 +1,13 @@
 'use client';
 import Image from 'next/image';
+import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ServiceCard } from '@/components/service-card';
 import { services } from '@/lib/data';
 import { ContainerScroll } from '@/components/ui/container-scroll-animation';
 import { FAQSection } from '@/components/faq-section';
 import { Pricing, PricingPlan } from '@/components/pricing';
+import { StarBorder } from '@/components/ui/star-border';
 
 const pricingPlans: PricingPlan[] = [
   {
@@ -154,6 +156,11 @@ export default function Home() {
                 <h1 className="text-3xl md:text-4xl lg:text-4xl font-bold bg-gradient-to-r from-[#FF6B35] via-[#F4A300] to-[#F4A300] text-transparent bg-clip-text">
                   Pareça grande. Venda como grande.
                 </h1>
+              </div>
+              <div className="mt-8">
+                <StarBorder as={Link} href="/works" className="max-w-xs mx-auto">
+                    Ver Exemplos
+                </StarBorder>
               </div>
             </div>
           </div>
