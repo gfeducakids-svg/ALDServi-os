@@ -213,19 +213,37 @@
     {
       "id": "work-site-profissional-express-1",
       "description": "Example work for a professional website.",
-      "imageUrl": "https://i.imgur.com/eBne8yY.png",
+      "imageUrl": "https://i.imgur.com/F6n0LKO.jpeg",
       "imageHint": "website portfolio"
     },
     {
       "id": "work-site-profissional-express-2",
       "description": "Another example for a professional website.",
-      "imageUrl": "https://i.imgur.com/qL3gAAs.png",
+      "imageUrl": "https://i.imgur.com/W6UUrq8.jpeg",
       "imageHint": "web design"
     },
     {
       "id": "work-site-profissional-express-3",
       "description": "Third example for a professional website.",
-      "imageUrl": "https://i.imgur.com/XqT1pZw.png",
+      "imageUrl": "https://i.imgur.com/UkFsVJI.jpeg",
+      "imageHint": "portfolio example"
+    },
+    {
+      "id": "work-site-profissional-express-4",
+      "description": "Example work for a professional website.",
+      "imageUrl": "https://i.imgur.com/cnWtGZ9.jpeg",
+      "imageHint": "website portfolio"
+    },
+    {
+      "id": "work-site-profissional-express-5",
+      "description": "Another example for a professional website.",
+      "imageUrl": "https://i.imgur.com/ZsAoLP7.jpeg",
+      "imageHint": "web design"
+    },
+    {
+      "id": "work-site-profissional-express-6",
+      "description": "Third example for a professional website.",
+      "imageUrl": "https://i.imgur.com/aWa2Z9T.jpeg",
       "imageHint": "portfolio example"
     }
   ]
