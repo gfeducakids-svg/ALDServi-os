@@ -10,6 +10,7 @@ interface AIVoiceInputProps {
   onTranscription?: (text: string) => void;
   visualizerBars?: number;
   className?: string;
+  disabled?: boolean;
 }
 
 export function AIVoiceInput({
@@ -17,7 +18,8 @@ export function AIVoiceInput({
   onStop,
   onTranscription,
   visualizerBars = 48,
-  className
+  className,
+  disabled = false,
 }: AIVoiceInputProps) {
   const [isRecording, setIsRecording] = useState(false);
   const [time, setTime] = useState(0);
@@ -46,12 +48,13 @@ export function AIVoiceInput({
   }, [isRecording]);
 
   const startRecording = async () => {
+    if (disabled) return;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       onStart?.();
       setIsRecording(true);
       audioChunksRef.current = [];
-      const recorder = new MediaRecorder(stream);
+      const recorder = new MediaRecorder(stream, { mimeType: 'audio/webm' });
       mediaRecorderRef.current = recorder;
       
       // Setup audio visualizer
@@ -126,6 +129,7 @@ export function AIVoiceInput({
   };
 
   const handleClick = () => {
+    if (disabled) return;
     if (isRecording) {
       stopRecording();
     } else {
@@ -141,10 +145,12 @@ export function AIVoiceInput({
             "group w-12 h-12 rounded-full flex items-center justify-center transition-colors border",
             isRecording
               ? "bg-red-500/20 border-red-500"
-              : "bg-background hover:bg-muted"
+              : "bg-background hover:bg-muted",
+            disabled && "cursor-not-allowed opacity-50"
           )}
           type="button"
           onClick={handleClick}
+          disabled={disabled}
         >
           <Mic className={cn("w-6 h-6", isRecording ? "text-red-500" : "text-foreground/70")} />
         </button>
@@ -175,7 +181,7 @@ export function AIVoiceInput({
         </div>
 
         <p className="h-4 text-xs text-foreground/70">
-          {isRecording ? "Gravando... clique para parar" : "Clique para falar"}
+          {disabled ? "Processando..." : isRecording ? "Gravando... clique para parar" : "Clique para falar"}
         </p>
       </div>
     </div>

@@ -9,11 +9,21 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { chat } from '@/ai/flows/chat-flow';
 import Link from 'next/link';
 import { AIVoiceInput } from '@/components/ui/ai-voice-input';
+import { speechToText } from '@/ai/flows/speech-to-text-flow';
 
 type Message = {
   role: 'user' | 'model';
   content: string;
 };
+
+const blobToBase64 = (blob: Blob): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result as string);
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  };
 
 export function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
@@ -93,15 +103,32 @@ export function ChatWidget() {
   
   const handleAudioStop = async (audioBlob: Blob) => {
     setIsLoading(true);
-    // Here you would typically send the audio to a speech-to-text API
-    // For this example, we'll just simulate a transcription
-    console.log("Audio blob received:", audioBlob);
-    
-    // Simulating API call and transcription
-    setTimeout(() => {
-        const simulatedTranscription = "Isso é um teste de transcrição de áudio.";
-        handleSendMessage(undefined, simulatedTranscription);
-    }, 2000);
+    setInputMode('text'); // Switch back to text input while processing
+    try {
+        const audioDataUrl = await blobToBase64(audioBlob);
+        
+        const response = await speechToText({
+            audio: {
+                url: audioDataUrl,
+                contentType: audioBlob.type,
+            },
+        });
+        
+        if (response.text) {
+            handleSendMessage(undefined, response.text);
+        } else {
+            throw new Error("Empty transcription.");
+        }
+
+    } catch (error) {
+        console.error('Error in speech-to-text:', error);
+        const errorMessage: Message = {
+            role: 'model',
+            content: 'Desculpe, não consegui entender o áudio. Pode tentar novamente?',
+        };
+        setMessages((prev) => [...prev, errorMessage]);
+        setIsLoading(false);
+    }
   };
 
 
@@ -232,13 +259,14 @@ export function ChatWidget() {
               </form>
             ) : (
               <div className="flex items-center gap-2">
-                <Button type="button" size="icon" variant="ghost" onClick={() => setInputMode('text')}>
+                <Button type="button" size="icon" variant="ghost" onClick={() => setInputMode('text')} disabled={isLoading}>
                   <Keyboard className="h-5 w-5" />
                 </Button>
                 <AIVoiceInput 
                     onStop={handleAudioStop}
                     onStart={() => console.log('Recording started from widget')}
                     className="w-full"
+                    disabled={isLoading}
                 />
               </div>
             )}
