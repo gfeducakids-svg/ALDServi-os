@@ -3,9 +3,9 @@ import Link from 'next/link';
 import type { Service } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { Clock, Tag } from 'lucide-react';
 import HolographicCard from './ui/holographic-card';
+import { StarBorder } from './ui/star-border';
 
 interface ServiceCardProps {
   service: Service;
@@ -47,10 +47,10 @@ export function ServiceCard({ service }: ServiceCardProps) {
               </div>
             </div>
           </CardContent>
-          <CardFooter className="p-0 mt-6">
-            <Button asChild className="w-full">
-              <Link href="/book">Agendar Agora</Link>
-            </Button>
+          <CardFooter className="p-0 mt-6 flex justify-center">
+            <StarBorder as={Link} href="/book" className="w-full">
+              <span className="w-full">Comprar Agora</span>
+            </StarBorder>
           </CardFooter>
         </div>
       </div>
