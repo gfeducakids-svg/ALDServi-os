@@ -1,7 +1,13 @@
 import Link from 'next/link';
-import { User } from 'lucide-react';
+import { User, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 export function Header() {
   return (
@@ -16,18 +22,47 @@ export function Header() {
             className="h-auto w-auto"
           />
         </Link>
-        <nav className="flex items-center gap-4 text-sm lg:gap-6">
-          <Link href="/services" className="transition-colors hover:text-foreground/80 text-foreground/60">
-            Serviços
-          </Link>
-          <Link href="/pricing" className="transition-colors hover:text-foreground/80 text-foreground/60">
-            Preços
-          </Link>
-          <Link href="/book" className="transition-colors hover:text-foreground/80 text-foreground/60">
-            Agendar
-          </Link>
+        <nav className="hidden items-center gap-4 text-sm lg:flex lg:gap-6">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" className="flex items-center gap-1 text-foreground/60 hover:text-foreground/80">
+                Menu <ChevronDown className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              <DropdownMenuItem asChild>
+                <Link href="/services">Serviços</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="/pricing">Combos</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="/book">Fale conosco</Link>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </nav>
         <div className="flex flex-1 items-center justify-end gap-2">
+           <nav className="flex items-center gap-4 text-sm lg:hidden">
+             <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="flex items-center gap-1 text-foreground/60 hover:text-foreground/80">
+                    Menu <ChevronDown className="h-4 w-4" />
+                </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                <DropdownMenuItem asChild>
+                    <Link href="/services">Serviços</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                    <Link href="/pricing">Combos</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                    <Link href="/book">Fale conosco</Link>
+                </DropdownMenuItem>
+                </DropdownMenuContent>
+            </DropdownMenu>
+          </nav>
           <Button variant="ghost" size="icon" asChild>
             <Link href="/profile">
               <User className="h-5 w-5" />

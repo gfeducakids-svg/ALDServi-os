@@ -2,7 +2,7 @@ import { Pricing, PricingPlan } from "@/components/pricing";
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Preços | ALD - Presença Digital Inteligente',
+  title: 'Combos | ALD - Presença Digital Inteligente',
   description: 'Escolha um plano que se ajuste às suas necessidades e orçamento.',
 };
 
@@ -64,7 +64,7 @@ export default function PricingPage() {
   return (
     <Pricing
       plans={pricingPlans}
-      title="Níveis de Assinatura"
+      title="Nossos Combos"
       description="Junte-se ao clube e desfrute de benefícios exclusivos. Oferecemos planos flexíveis para se adequar ao seu estilo de vida."
     />
   );
