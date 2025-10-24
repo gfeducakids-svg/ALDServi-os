@@ -73,7 +73,7 @@ export default function Home() {
             <h1 className="text-4xl md:text-7xl font-extrabold text-white tracking-[6px] md:tracking-[8px] uppercase mb-3 md:mb-4">
               ALD
             </h1>
-            <p className="text-lg md:text-3xl font-normal text-[#E5E5E5] tracking-[8px] md:tracking-[12px] uppercase mb-1.5 md:mb-2">
+            <p className="text-4xl md:text-7xl font-extrabold text-white tracking-[6px] md:tracking-[8px] uppercase mb-3 md:mb-4">
               PRESENÇA DIGITAL
             </p>
             <p className="text-3xl md:text-5xl font-bold tracking-[4px] md:tracking-[6px] uppercase bg-gradient-to-r from-[#FF6B35] to-[#F4A300] bg-clip-text text-transparent inline-block">
