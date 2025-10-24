@@ -70,10 +70,10 @@ export default function Home() {
       <ContainerScroll
         titleComponent={
           <>
-            <h1 className="font-headline text-5xl md:text-7xl lg:text-8xl text-primary relative z-10 p-2 leading-tight">
-              ALD - Presença Digital Inteligente
+            <h1 className="font-headline text-6xl md:text-8xl lg:text-9xl text-primary relative z-10 p-2 leading-tight uppercase">
+              ALD Presença Digital Inteligente
             </h1>
-            <p className="mt-4 text-xl md:text-2xl text-muted-foreground relative z-10">
+            <p className="mt-4 text-xl md:text-2xl text-white relative z-10">
               Sua evolução digital começa aqui.
             </p>
           </>
@@ -192,5 +192,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
