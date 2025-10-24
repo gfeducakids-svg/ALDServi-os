@@ -20,10 +20,10 @@ export default function Home() {
             titleComponent={
               <>
                 <h2 className="font-headline text-4xl md:text-6xl text-primary">
-                  Gerencie sua Experiência
+                  ALD - Presença Digital Inteligente
                 </h2>
                 <p className="mt-2 text-lg text-muted-foreground">
-                  Agende horários, veja seu histórico e obtenha recomendações personalizadas, tudo em um só lugar.
+                  Sua evolução digital começa aqui.
                 </p>
               </>
             }
