@@ -32,6 +32,12 @@ export function Header() {
               Serviços
             </Link>
             <Link
+              href="/works"
+              className="transition-colors hover:text-foreground/80 text-foreground/60"
+            >
+              Nossos Trabalhos
+            </Link>
+            <Link
               href="/#combos"
               className="transition-colors hover:text-foreground/80 text-foreground/60"
             >
@@ -74,6 +80,7 @@ export function Header() {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                         <DropdownMenuItem asChild><Link href="/#servicos">Serviços</Link></DropdownMenuItem>
+                        <DropdownMenuItem asChild><Link href="/works">Nossos Trabalhos</Link></DropdownMenuItem>
                         <DropdownMenuItem asChild><Link href="/#combos">Combos</Link></DropdownMenuItem>
                         <DropdownMenuItem asChild><Link href="/#faq">FAQ</Link></DropdownMenuItem>
                     </DropdownMenuContent>
