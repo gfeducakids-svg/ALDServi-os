@@ -34,38 +34,7 @@ export function Pricing({
   title = "Preços Simples e Transparentes",
   description = "Escolha o plano que funciona para você. Todos os planos incluem acesso à nossa plataforma, ferramentas de geração de leads e suporte dedicado.",
 }: PricingProps) {
-  const [isMonthly, setIsMonthly] = useState(true);
   const isDesktop = useMediaQuery("(min-width: 768px)");
-  const switchRef = useRef<HTMLButtonElement>(null);
-
-  const handleToggle = (checked: boolean) => {
-    setIsMonthly(!checked);
-    if (checked && switchRef.current) {
-      const rect = switchRef.current.getBoundingClientRect();
-      const x = rect.left + rect.width / 2;
-      const y = rect.top + rect.height / 2;
-
-      confetti({
-        particleCount: 50,
-        spread: 60,
-        origin: {
-          x: x / window.innerWidth,
-          y: y / window.innerHeight,
-        },
-        colors: [
-          "hsl(var(--primary))",
-          "hsl(var(--accent))",
-          "hsl(var(--secondary))",
-          "hsl(var(--muted))",
-        ],
-        ticks: 200,
-        gravity: 1.2,
-        decay: 0.94,
-        startVelocity: 30,
-        shapes: ["circle"],
-      });
-    }
-  };
 
   return (
     <div className="container py-20">
@@ -79,16 +48,7 @@ export function Pricing({
       </div>
 
       <div className="flex justify-center items-center mb-10">
-        <span className="mr-2 font-semibold">Mensal</span>
-        <Switch
-          ref={switchRef as any}
-          checked={!isMonthly}
-          onCheckedChange={handleToggle}
-          id="billing-switch"
-        />
-        <Label htmlFor="billing-switch" className="ml-2 font-semibold">
-          Cobrança Anual <span className="text-primary">(Economize 20%)</span>
-        </Label>
+        <span className="font-semibold text-lg text-foreground">Pagamento Único</span>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 sm:gap-4 items-start">
@@ -134,18 +94,14 @@ export function Pricing({
               </p>
               <div className="mt-6 flex items-baseline justify-center gap-x-1">
                 <span className="text-5xl font-bold tracking-tight text-foreground">
-                  €{isMonthly ? plan.price : plan.yearlyPrice}
+                  {plan.price.includes('Contate') ? plan.price : `R$${plan.price}`}
                 </span>
-                {plan.period && (
+                {plan.period && !plan.price.includes('Contate') && (
                   <span className="text-sm font-semibold leading-6 tracking-wide text-muted-foreground">
                     / {plan.period}
                   </span>
                 )}
               </div>
-
-              <p className="text-xs leading-5 text-muted-foreground mt-2">
-                {isMonthly ? "cobrado mensalmente" : "cobrado anualmente"}
-              </p>
 
               <ul className="mt-8 space-y-3 text-sm flex-grow">
                 {plan.features.map((feature, idx) => (

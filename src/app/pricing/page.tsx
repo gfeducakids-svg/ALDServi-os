@@ -3,40 +3,42 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Combos | ALD - Presença Digital Inteligente',
-  description: 'Escolha um plano que se ajuste às suas necessidades e orçamento.',
+  description: 'Escolha um pacote que se ajuste às suas necessidades e orçamento.',
 };
 
 const pricingPlans: PricingPlan[] = [
   {
-    name: "Clássico",
-    price: "75",
-    yearlyPrice: "60",
-    period: "por mês",
+    name: "Essencial",
+    price: "149",
+    yearlyPrice: "",
+    period: "pagamento único",
     features: [
-      "Acesso a todos os serviços padrão",
-      "Agendamento prioritário",
-      "Consulta de estilo mensal",
-      "10% de desconto em compras de produtos",
+      "Criação de sites",
+      "Análise de público-alvo e persona",
+      "Logotipo, paleta de cores e padrões",
     ],
-    description: "Perfeito para manter seu visual exclusivo.",
-    buttonText: "Escolher Clássico",
+    description: "O pacote ideal para iniciar sua presença digital com força.",
+    buttonText: "Escolher Essencial",
     href: "/book",
     isPopular: false,
   },
   {
-    name: "Premium",
-    price: "150",
-    yearlyPrice: "120",
-    period: "por mês",
+    name: "Completo",
+    price: "349",
+    yearlyPrice: "",
+    period: "pagamento único",
     features: [
-      "Tudo no plano Clássico",
-      "Serviços premium ilimitados",
-      "Passe de convidado duas vezes por mês",
-      "Acesso exclusivo a novos produtos",
-      "Plano de cuidados personalizado"
+      "Criação de sites",
+      "Cardápios digitais",
+      "Posts para Instagram",
+      "Google Meu Negócio",
+      "Identidade Visual Completa",
+      "Banner All My Links",
+      "Análise de público-alvo",
+      "Scripts de vendas",
     ],
-    description: "A experiência definitiva para o cavalheiro exigente.",
-    buttonText: "Escolher Premium",
+    description: "A solução definitiva para uma presença digital completa e profissional.",
+    buttonText: "Escolher Completo",
     href: "/book",
     isPopular: true,
   },
@@ -46,15 +48,15 @@ const pricingPlans: PricingPlan[] = [
     yearlyPrice: "",
     period: "",
     features: [
-        "Tudo no plano Premium",
-        "Pacotes corporativos",
-        "Serviços no local para eventos",
+        "Tudo no plano Completo",
+        "Pacotes para equipes",
+        "Serviços personalizados",
         "Gerente de contas dedicado",
-        "Faturamento personalizado",
+        "Faturamento customizado",
     ],
-    description: "Soluções sob medida para toda a sua equipe ou eventos especiais.",
+    description: "Soluções sob medida para sua empresa ou eventos especiais.",
     buttonText: "Contatar Vendas",
-    href: "/contact", // Assumindo que uma página de contato existe ou será criada
+    href: "/#fale-conosco",
     isPopular: false,
   },
 ];
@@ -65,7 +67,7 @@ export default function PricingPage() {
     <Pricing
       plans={pricingPlans}
       title="Nossos Combos"
-      description="Junte-se ao clube e desfrute de benefícios exclusivos. Oferecemos planos flexíveis para se adequar ao seu estilo de vida."
+      description="Pacotes completos para transformar sua presença digital de uma vez por todas."
     />
   );
 }
