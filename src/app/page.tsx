@@ -4,11 +4,9 @@ import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ServiceCard } from '@/components/service-card';
 import { services } from '@/lib/data';
-import { ContainerScroll } from '@/components/ui/container-scroll-animation';
 import { FAQSection } from '@/components/faq-section';
 import { Pricing, PricingPlan } from '@/components/pricing';
 import { StarBorder } from '@/components/ui/star-border';
-import { TextShimmer } from '@/components/ui/text-shimmer';
 
 const pricingPlans: PricingPlan[] = [
   {
@@ -64,40 +62,22 @@ const pricingPlans: PricingPlan[] = [
 
 export default function Home() {
   const featuredServices = services;
-  const scrollAnimationImage = PlaceHolderImages.find(p => p.id === 'dashboard-preview');
-
-
+  
   return (
     <div className="flex flex-col">
-      {/* Scroll Animation Section */}
-      <ContainerScroll
-        titleComponent={
-          <>
-            <h1 className="text-6xl md:text-8xl relative z-10 p-2 leading-tight uppercase font-headline">
-              <TextShimmer className="text-white [--base-gradient-color:theme(colors.primary)]">
-                ALD Presença Digital Inteligente
-              </TextShimmer>
-            </h1>
-            <p className="mt-4 text-xl md:text-2xl text-white relative z-10">
-              Sua evolução digital começa aqui.
-            </p>
-          </>
-        }
-      >
-        <div className="relative z-10 mx-auto w-full h-full">
-          {scrollAnimationImage && <Image
-            src={scrollAnimationImage.imageUrl}
-            alt={scrollAnimationImage.description}
-            width={1400}
-            height={720}
-            className="mx-auto rounded-2xl object-cover h-full w-full object-left-top"
-            draggable={false}
-            data-ai-hint={scrollAnimationImage.imageHint}
-            priority
-          />}
+      {/* Hero Section */}
+      <section className="relative bg-black py-[120px] md:py-[80px] overflow-hidden flex items-center justify-center min-h-[60vh]">
+        <div className="absolute w-[250px] h-[250px] md:w-[400px] md:h-[400px] bg-[radial-gradient(circle,rgba(255,107,53,0.15)_0%,transparent_70%)] top-[-50px] left-[-50px] md:top-[-100px] md:left-[-100px] blur-[80px] z-0"></div>
+        <div className="absolute w-[300px] h-[300px] md:w-[500px] md:h-[500px] bg-[radial-gradient(circle,rgba(6,214,160,0.12)_0%,transparent_70%)] bottom-[-100px] right-[-100px] md:bottom-[-150px] md:right-[-150px] blur-[100px] z-0"></div>
+
+        <div className="relative z-10 max-w-7xl mx-auto text-center px-5">
+            <h1 className="text-5xl md:text-7xl font-extrabold text-white tracking-[6px] md:tracking-[8px] uppercase mb-3 md:mb-4">ALD</h1>
+            <p className="text-xl md:text-3xl font-normal text-[#E5E5E5] tracking-[8px] md:tracking-[12px] uppercase mb-1.5 md:mb-2">PRESENÇA DIGITAL</p>
+            <p className="text-3xl md:text-5xl font-bold tracking-[4px] md:tracking-[6px] uppercase bg-gradient-to-r from-[#FF6B35] to-[#F4A300] bg-clip-text text-transparent inline-block">INTELIGENTE</p>
+            <div className="w-[80px] md:w-[120px] h-[3px] md:h-1 bg-gradient-to-r from-[#FF6B35] to-[#06D6A0] mx-auto mt-5 md:mt-6 rounded-full"></div>
         </div>
-      </ContainerScroll>
-      
+      </section>
+
       {/* Manifesto Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#0A0A0A] to-[#1A1A1A] py-[100px] px-5">
         <div className="absolute inset-0 pointer-events-none">
@@ -202,3 +182,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
