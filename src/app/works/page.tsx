@@ -57,7 +57,7 @@ export default function WorksPage() {
               >
                 <CarouselContent>
                   {serviceWorkImages.map((image, index) => (
-                    <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+                    <CarouselItem key={index} className="basis-5/6 md:basis-1/2 lg:basis-1/3">
                       <div className="p-1">
                         <Card>
                           <CardContent className="flex aspect-square items-center justify-center p-0">
@@ -76,8 +76,8 @@ export default function WorksPage() {
                     </CarouselItem>
                   ))}
                 </CarouselContent>
-                <CarouselPrevious />
-                <CarouselNext />
+                <CarouselPrevious className="left-[-8px] md:left-[-50px]" />
+                <CarouselNext className="right-[-8px] md:right-[-50px]" />
               </Carousel>
             </div>
           );
