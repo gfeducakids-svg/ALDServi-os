@@ -8,7 +8,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { ThemeToggle } from './ui/theme-toggle';
 
 export function Header() {
   return (
@@ -66,7 +65,6 @@ export function Header() {
                 </DropdownMenuContent>
             </DropdownMenu>
           </nav>
-          <ThemeToggle />
           <Button variant="ghost" size="icon" asChild>
             <Link href="/profile">
               <User className="h-5 w-5" />
