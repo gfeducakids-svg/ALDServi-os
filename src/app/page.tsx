@@ -5,10 +5,13 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ServiceCard } from '@/components/service-card';
 import { services } from '@/lib/data';
 import { RecommendationTool } from '@/components/recommendation-tool';
+import { ContainerScroll } from '@/components/ui/container-scroll-animation';
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
   const featuredServices = services.slice(0, 3);
+  const scrollAnimationImage = PlaceHolderImages.find(p => p.id === 'dashboard-preview');
+
 
   return (
     <div className="flex flex-col">
@@ -42,6 +45,33 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Scroll Animation Section */}
+      <section>
+        <ContainerScroll
+            titleComponent={
+              <>
+                <h2 className="font-headline text-4xl md:text-6xl text-primary">
+                  Manage Your Experience
+                </h2>
+                <p className="mt-2 text-lg text-muted-foreground">
+                  Book appointments, view your history, and get personalized recommendations, all in one place.
+                </p>
+              </>
+            }
+          >
+            {scrollAnimationImage && <Image
+              src={scrollAnimationImage.imageUrl}
+              alt={scrollAnimationImage.description}
+              height={720}
+              width={1400}
+              className="mx-auto rounded-2xl object-cover h-full object-left-top"
+              draggable={false}
+              data-ai-hint={scrollAnimationImage.imageHint}
+            />}
+          </ContainerScroll>
+      </section>
+
 
       <div className="container flex flex-col gap-16 md:gap-24 py-16 md:py-24">
         {/* Featured Services Section */}

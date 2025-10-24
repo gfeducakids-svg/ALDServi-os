@@ -14,6 +14,9 @@ export function Header() {
           <Link href="/services" className="transition-colors hover:text-foreground/80 text-foreground/60">
             Services
           </Link>
+          <Link href="/pricing" className="transition-colors hover:text-foreground/80 text-foreground/60">
+            Pricing
+          </Link>
           <Link href="/book" className="transition-colors hover:text-foreground/80 text-foreground/60">
             Book Now
           </Link>
