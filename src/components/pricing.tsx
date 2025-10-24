@@ -1,3 +1,4 @@
+
 "use client";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -10,6 +11,9 @@ import { Check, Star } from "lucide-react";
 import Link from "next/link";
 import { useState, useRef } from "react";
 import confetti from "canvas-confetti";
+import { StarBorder } from "./ui/star-border";
+import { BookingWizard } from "./booking-wizard";
+import type { Service } from "@/lib/data";
 
 export interface PricingPlan {
   name: string;
@@ -35,6 +39,26 @@ export function Pricing({
   description = "Escolha o plano que funciona para você. Todos os planos incluem acesso à nossa plataforma, ferramentas de geração de leads e suporte dedicado.",
 }: PricingProps) {
   const isDesktop = useMediaQuery("(min-width: 768px)");
+  const [isWizardOpen, setIsWizardOpen] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<Service | null>(null);
+
+  const handleBuyClick = (plan: PricingPlan) => {
+    if (plan.price.includes('Contate')) {
+      window.open(plan.href, '_blank');
+      return;
+    }
+    
+    const serviceEquivalent: Service = {
+      id: plan.name.toLowerCase().replace(/\s/g, '-'),
+      name: plan.name,
+      description: plan.description,
+      price: `R$${plan.price}`,
+      duration: '',
+      imageId: ''
+    };
+    setSelectedPlan(serviceEquivalent);
+    setIsWizardOpen(true);
+  };
 
   return (
     <div className="container py-20">
@@ -112,18 +136,10 @@ export function Pricing({
                 ))}
               </ul>
 
-              <Link
-                href={plan.href}
-                className={cn(
-                  buttonVariants({
-                    variant: plan.isPopular ? "default" : "outline",
-                    size: "lg",
-                  }),
-                  "w-full mt-8"
-                )}
-              >
-                {plan.buttonText}
-              </Link>
+              <StarBorder as="button" onClick={() => handleBuyClick(plan)} className="w-full mt-8">
+                  <span>{plan.price.includes('Contate-nos') ? 'Ir para o WhatsApp' : 'Comprar Agora'}</span>
+              </StarBorder>
+
               <p className="mt-4 text-xs leading-5 text-muted-foreground">
                 {plan.description}
               </p>
@@ -131,6 +147,14 @@ export function Pricing({
           </motion.div>
         ))}
       </div>
+      {selectedPlan && (
+        <BookingWizard 
+          service={selectedPlan} 
+          isOpen={isWizardOpen} 
+          onOpenChange={setIsWizardOpen}
+          hideAdditionalInfo={true}
+        />
+      )}
     </div>
   );
 }

@@ -36,9 +36,10 @@ interface BookingWizardProps {
   service: Service;
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
+  hideAdditionalInfo?: boolean;
 }
 
-export function BookingWizard({ service, isOpen, onOpenChange }: BookingWizardProps) {
+export function BookingWizard({ service, isOpen, onOpenChange, hideAdditionalInfo = false }: BookingWizardProps) {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState<Partial<BookingFormValues>>({});
   const [isOrderConfirmed, setIsOrderConfirmed] = useState(false);
@@ -55,6 +56,8 @@ export function BookingWizard({ service, isOpen, onOpenChange }: BookingWizardPr
     formState: { errors },
   } = methods;
 
+  const maxSteps = hideAdditionalInfo ? 2 : 3;
+
   const nextStep = async () => {
     let fields: ('name' | 'paymentMethod')[] = [];
     if (step === 1) fields = ['name'];
@@ -62,8 +65,13 @@ export function BookingWizard({ service, isOpen, onOpenChange }: BookingWizardPr
 
     const isValid = await trigger(fields);
     if (isValid) {
-      setFormData((prev) => ({ ...prev, ...getValues() }));
-      setStep((prev) => prev + 1);
+      if (step === maxSteps) {
+        // If it's the last step, submit the form
+        handleSubmit(onSubmit)();
+      } else {
+        setFormData((prev) => ({ ...prev, ...getValues() }));
+        setStep((prev) => prev + 1);
+      }
     }
   };
 
@@ -127,6 +135,7 @@ export function BookingWizard({ service, isOpen, onOpenChange }: BookingWizardPr
           </motion.div>
         );
       case 3:
+         if (hideAdditionalInfo) return null;
         return (
           <motion.div initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -50 }}>
             <h3 className="text-lg font-medium mb-4">Informações adicionais sobre o seu pedido</h3>
@@ -172,13 +181,13 @@ export function BookingWizard({ service, isOpen, onOpenChange }: BookingWizardPr
                         Voltar
                       </Button>
                     )}
-                    {step < 3 && (
+                    {step < maxSteps && (
                       <Button type="button" onClick={nextStep} className="ml-auto">
                         Próximo
                       </Button>
                     )}
-                    {step === 3 && (
-                      <Button type="submit" className="ml-auto">
+                    {step === maxSteps && (
+                      <Button type="button" onClick={nextStep} className="ml-auto">
                         Confirmar Pedido
                       </Button>
                     )}
