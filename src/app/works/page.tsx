@@ -10,7 +10,6 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import type { Metadata } from 'next';
 
 // Although metadata can't be used in a client component,
 // we can keep it here for reference or future conversion to a server component.
@@ -19,9 +18,16 @@ import type { Metadata } from 'next';
 //   description: 'Veja exemplos do nosso trabalho e a qualidade que entregamos.',
 // };
 
+const excludedServiceIds = [
+  'scripts-de-vendas',
+  'mapa-cliente-ideal',
+  'google-meu-negocio-pro',
+];
+
 export default function WorksPage() {
   // Filter placeholder images that are for the works gallery
   const workImages = PlaceHolderImages.filter(p => p.id.startsWith('work-'));
+  const filteredServices = services.filter(service => !excludedServiceIds.includes(service.id));
 
   return (
     <div className="container py-12 md:py-16">
@@ -31,7 +37,7 @@ export default function WorksPage() {
       </div>
 
       <div className="space-y-16">
-        {services.map(service => {
+        {filteredServices.map(service => {
           const serviceWorkImages = workImages.filter(img => img.id.startsWith(`work-${service.id}`));
 
           if (serviceWorkImages.length === 0) {
