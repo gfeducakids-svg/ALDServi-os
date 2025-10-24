@@ -8,6 +8,7 @@ import { ContainerScroll } from '@/components/ui/container-scroll-animation';
 import { FAQSection } from '@/components/faq-section';
 import { Pricing, PricingPlan } from '@/components/pricing';
 import { StarBorder } from '@/components/ui/star-border';
+import { TextShimmer } from '@/components/ui/text-shimmer';
 
 const pricingPlans: PricingPlan[] = [
   {
@@ -72,8 +73,10 @@ export default function Home() {
       <ContainerScroll
         titleComponent={
           <>
-            <h1 className="font-headline text-6xl md:text-8xl lg:text-9xl text-primary relative z-10 p-2 leading-tight uppercase">
-              ALD Presença Digital Inteligente
+            <h1 className="text-6xl md:text-8xl lg:text-9xl relative z-10 p-2 leading-tight uppercase">
+              <TextShimmer className="dark:[--base-color:theme(colors.white)] [--base-gradient-color:theme(colors.primary)]">
+                ALD Presença Digital Inteligente
+              </TextShimmer>
             </h1>
             <p className="mt-4 text-xl md:text-2xl text-white relative z-10">
               Sua evolução digital começa aqui.
