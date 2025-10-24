@@ -4,6 +4,7 @@ import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { Toaster } from '@/components/ui/toaster';
 import AuroraCanvas from '@/components/ui/ambient-aurora';
+import { ChatWidget } from '@/components/chat/ChatWidget';
 
 export const metadata: Metadata = {
   title: 'ALD - Presença Digital Inteligente',
@@ -30,6 +31,7 @@ export default function RootLayout({
             <Footer />
         </div>
         <Toaster />
+        <ChatWidget />
       </body>
     </html>
   );

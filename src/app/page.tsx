@@ -96,23 +96,34 @@ export default function Home() {
       </ContainerScroll>
       
       {/* Manifesto Section */}
-      <section className="container py-16 md:py-24 text-center max-w-3xl mx-auto">
-          <div className="flex flex-col gap-6 text-lg md:text-xl text-muted-foreground animate-fade-in-up">
-              <p>Você trabalha duro. Seu produto é bom. Seu serviço é de qualidade.</p>
-              <p>Mas quando alguém procura no Google… <span className="text-foreground font-semibold">você não aparece.</span><br/>
+      <section className="container py-16 md:py-24 text-center max-w-4xl mx-auto">
+        <div className="flex flex-col gap-8 text-lg md:text-xl text-muted-foreground animate-fade-in-up">
+            <p>Você trabalha duro. Seu produto é bom. Seu serviço é de qualidade.</p>
+            <p className="max-w-3xl mx-auto">
+              Mas quando alguém procura no Google… <span className="text-foreground font-semibold">você não aparece.</span><br/>
               Quando olham seu Instagram… <span className="text-foreground font-semibold">parece amador.</span><br/>
-              Quando comparam você com a concorrência… <span className="text-foreground font-semibold">você perde.</span></p>
-              <p>E isso não é por falta de talento.<br/>É por falta de <span className="text-primary font-semibold">presença digital profissional.</span></p>
-              <p className="text-2xl md:text-3xl text-foreground font-headline mt-4">A ALD existe pra mudar isso.</p>
-              <p>Pra fazer pequenos negócios parecerem grandes.<br/>
-              Transformar empreendedores invisíveis em marcas impossíveis de ignorar.</p>
-              <p className="font-semibold text-foreground">Porque você merece ser visto.<br/>
-              Porque seu negócio merece respeito.<br/>
-              Porque chegou a hora de evoluir.</p>
-              <p className="font-headline text-2xl text-primary mt-4">ALD — Presença Digital Inteligente.<br/>
-              <span className="text-xl text-foreground">Pareça grande. Venda como grande.</span></p>
-          </div>
+              Quando comparam você com a concorrência… <span className="text-foreground font-semibold">você perde.</span>
+            </p>
+            <p>E isso não é por falta de talento.<br/>É por falta de <span className="text-primary font-semibold text-2xl">presença digital profissional.</span></p>
+            <p className="text-3xl md:text-4xl text-foreground font-headline mt-6">A ALD existe pra mudar isso.</p>
+            <p className="max-w-2xl mx-auto">
+              Pra fazer pequenos negócios parecerem grandes.<br/>
+              Transformar empreendedores invisíveis em marcas impossíveis de ignorar.
+            </p>
+            <div className="font-semibold text-foreground text-xl space-y-2 mt-4">
+              <p>Porque você merece ser visto.</p>
+              <p>Porque seu negócio merece respeito.</p>
+              <p>Porque chegou a hora de evoluir.</p>
+            </div>
+            <p className="font-headline text-3xl text-primary mt-8">
+              ALD — Presença Digital Inteligente.
+            </p>
+            <p className="text-2xl text-foreground">
+              Pareça grande. Venda como grande.
+            </p>
+        </div>
       </section>
+
 
       <div className="container flex flex-col gap-16 md:gap-24 py-16 md:py-24">
         {/* Featured Services Section */}
