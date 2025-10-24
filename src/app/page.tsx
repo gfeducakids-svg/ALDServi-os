@@ -3,6 +3,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ServiceCard } from '@/components/service-card';
 import { services } from '@/lib/data';
 import { ContainerScroll } from '@/components/ui/container-scroll-animation';
+import AuroraCanvas from '@/components/ui/ambient-aurora';
 
 export default function Home() {
   const featuredServices = services;
@@ -12,29 +13,32 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Scroll Animation Section */}
-      <section>
-        <ContainerScroll
-            titleComponent={
-              <>
-                <h1 className="font-headline text-4xl md:text-6xl text-primary">
-                  ALD - Presença Digital Inteligente
-                </h1>
-                <p className="mt-2 text-lg text-muted-foreground">
-                  Sua evolução digital começa aqui.
-                </p>
-              </>
-            }
-          >
-            {scrollAnimationImage && <Image
-              src={scrollAnimationImage.imageUrl}
-              alt={scrollAnimationImage.description}
-              height={720}
-              width={1400}
-              className="mx-auto rounded-2xl object-cover h-full object-left-top"
-              draggable={false}
-              data-ai-hint={scrollAnimationImage.imageHint}
-            />}
-          </ContainerScroll>
+      <section className="relative">
+          <AuroraCanvas />
+          <ContainerScroll
+              titleComponent={
+                <>
+                  <h1 className="font-headline text-4xl md:text-6xl text-primary relative z-10">
+                    ALD - Presença Digital Inteligente
+                  </h1>
+                  <p className="mt-2 text-lg text-muted-foreground relative z-10">
+                    Sua evolução digital começa aqui.
+                  </p>
+                </>
+              }
+            >
+              <div className="relative z-10">
+                {scrollAnimationImage && <Image
+                  src={scrollAnimationImage.imageUrl}
+                  alt={scrollAnimationImage.description}
+                  height={720}
+                  width={1400}
+                  className="mx-auto rounded-2xl object-cover h-full object-left-top"
+                  draggable={false}
+                  data-ai-hint={scrollAnimationImage.imageHint}
+                />}
+              </div>
+            </ContainerScroll>
       </section>
 
       {/* Manifesto Section */}
