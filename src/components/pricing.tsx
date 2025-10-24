@@ -75,7 +75,7 @@ export function Pricing({
         <span className="font-semibold text-lg text-foreground">Pagamento Único</span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 sm:gap-4 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start justify-center">
         {plans.map((plan, index) => (
           <motion.div
             key={index}
