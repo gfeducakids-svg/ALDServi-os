@@ -137,7 +137,7 @@ export function Pricing({
               </ul>
 
               <StarBorder as="button" onClick={() => handleBuyClick(plan)} className="w-full mt-8">
-                  <span>{plan.price.includes('Contate-nos') ? 'Ir para o WhatsApp' : 'Comprar Agora'}</span>
+                  <span>{plan.buttonText.includes('WhatsApp') ? 'Ir para o WhatsApp' : 'Comprar Agora'}</span>
               </StarBorder>
 
               <p className="mt-4 text-xs leading-5 text-muted-foreground">

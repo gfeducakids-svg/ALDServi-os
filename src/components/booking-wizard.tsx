@@ -87,7 +87,7 @@ export function BookingWizard({ service, isOpen, onOpenChange, hideAdditionalInf
   
   const handleGoToWhatsApp = () => {
     const message = `Olá! Gostaria de confirmar meu pedido para o serviço "${service.name}".\n\nNome: ${formData.name}\nMétodo de Pagamento: ${formData.paymentMethod}\nInformações Adicionais: ${formData.additionalInfo || 'Nenhuma'}`;
-    const whatsappUrl = `https://wa.me/5511999999999?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/5588992745792?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
 

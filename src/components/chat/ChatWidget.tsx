@@ -146,7 +146,7 @@ export function ChatWidget() {
                         <span>Falar com o Robô</span>
                     </Button>
                     <Button variant="outline" asChild className='w-full justify-start gap-3'>
-                        <Link href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer">
+                        <Link href="https://wa.me/5588992745792" target="_blank" rel="noopener noreferrer">
                            <MessageCircle className="h-5 w-5 text-green-500"/>
                            <span>Falar no WhatsApp</span>
                         </Link>

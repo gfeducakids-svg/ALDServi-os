@@ -52,7 +52,7 @@ const pricingPlans: PricingPlan[] = [
     ],
     description: "Soluções sob medida para sua empresa ou eventos especiais.",
     buttonText: "Ir para o WhatsApp",
-    href: "https://wa.me/5511999999999",
+    href: "https://wa.me/5588992745792",
     isPopular: false,
   },
 ];

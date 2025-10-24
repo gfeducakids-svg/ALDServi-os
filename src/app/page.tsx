@@ -55,7 +55,7 @@ const pricingPlans: PricingPlan[] = [
     ],
     description: "Soluções sob medida para sua empresa ou eventos especiais.",
     buttonText: "Ir para o WhatsApp",
-    href: "https://wa.me/5511999999999",
+    href: "https://wa.me/5588992745792",
     isPopular: false,
   },
 ];
@@ -169,7 +169,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="container flex flex-col gap-8 md:gap-12 py-8 md:py-12">
+      <div className="container flex flex-col gap-4 md:gap-8 py-8 md:py-12">
         {/* Featured Services Section */}
         <section id="servicos">
           <div className="text-center mb-10">
