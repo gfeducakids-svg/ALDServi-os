@@ -8,7 +8,7 @@ import { RecommendationTool } from '@/components/recommendation-tool';
 import { ContainerScroll } from '@/components/ui/container-scroll-animation';
 
 export default function Home() {
-  const featuredServices = services.slice(0, 3);
+  const featuredServices = services;
   const scrollAnimationImage = PlaceHolderImages.find(p => p.id === 'dashboard-preview');
 
 
