@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { User, ChevronDown } from 'lucide-react';
+import { User, ChevronDown, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import {
@@ -15,9 +15,9 @@ export function Header() {
       <div className="container flex h-14 max-w-screen-2xl items-center">
         <Link href="/" className="mr-6 flex items-center space-x-2">
           <Image 
-            src="https://i.imgur.com/PFwkjty.jpeg" 
+            src="https://i.imgur.com/xxGkIvs.png" 
             alt="ALD - Presença Digital Inteligente Logo"
-            width={120}
+            width={100}
             height={40}
             className="h-auto w-auto"
           />
@@ -26,7 +26,8 @@ export function Header() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="flex items-center gap-1 text-foreground/60 hover:text-foreground/80">
-                Menu <ChevronDown className="h-4 w-4" />
+                <Menu className="h-5 w-5" />
+                <span className="sr-only">Menu</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start">
@@ -47,7 +48,8 @@ export function Header() {
              <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="flex items-center gap-1 text-foreground/60 hover:text-foreground/80">
-                    Menu <ChevronDown className="h-4 w-4" />
+                    <Menu className="h-5 w-5" />
+                    <span className="sr-only">Menu</span>
                 </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
