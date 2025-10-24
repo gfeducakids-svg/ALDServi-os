@@ -11,8 +11,8 @@ export default function LoginPage() {
   
   return (
     <div className="w-full lg:grid lg:min-h-[calc(100vh-var(--header-height,60px))] lg:grid-cols-2">
-      <div className="flex items-center justify-center py-12">
-        <Card className="mx-auto max-w-sm border-primary/20">
+      <div className="flex items-center justify-center py-12 px-4">
+        <Card className="mx-auto max-w-sm w-full border-primary/20">
           <CardHeader>
             <CardTitle className="text-2xl font-headline text-primary">Login</CardTitle>
             <CardDescription>
@@ -55,14 +55,17 @@ export default function LoginPage() {
           </CardContent>
         </Card>
       </div>
-      <div className="hidden bg-muted lg:block relative">
+      <div className="hidden lg:block relative">
         {bgImage && (
             <Image
             src={bgImage.imageUrl}
             alt={bgImage.description}
             data-ai-hint={bgImage.imageHint}
-            fill
-            className="object-cover"
+            width={1080}
+            height={1080}
+            className="object-cover w-full h-full"
+            loading="lazy"
+            priority={false}
           />
         )}
       </div>

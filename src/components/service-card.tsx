@@ -19,13 +19,15 @@ export function ServiceCard({ service }: ServiceCardProps) {
   return (
     <HolographicCard>
       <div className="flex flex-col h-full">
-        <div className="relative w-full aspect-square">
+        <div className="relative w-full aspect-[4/3]">
           <Image
             src={imageUrl}
             alt={service.name}
-            fill
-            className="object-cover rounded-t-lg"
+            width={600}
+            height={400}
+            className="object-cover rounded-t-lg w-full h-full"
             data-ai-hint={imageHint}
+            loading="lazy"
           />
         </div>
         <div className="p-6 flex flex-col flex-grow">

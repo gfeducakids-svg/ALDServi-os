@@ -76,7 +76,7 @@ export default function Home() {
       <ContainerScroll
         titleComponent={
           <>
-            <h1 className="font-headline text-5xl md:text-7xl lg:text-8xl text-primary relative z-10 leading-tight">
+            <h1 className="font-headline text-5xl md:text-7xl lg:text-8xl text-primary relative z-10 p-2 leading-tight">
               ALD - Presença Digital Inteligente
             </h1>
             <p className="mt-4 text-xl md:text-2xl text-muted-foreground relative z-10">
@@ -85,15 +85,16 @@ export default function Home() {
           </>
         }
       >
-        <div className="relative z-10">
+        <div className="relative z-10 mx-auto w-full h-full">
           {scrollAnimationImage && <Image
             src={scrollAnimationImage.imageUrl}
             alt={scrollAnimationImage.description}
-            height={720}
             width={1400}
-            className="mx-auto rounded-2xl object-cover h-full object-left-top"
+            height={720}
+            className="mx-auto rounded-2xl object-cover h-full w-full object-left-top"
             draggable={false}
             data-ai-hint={scrollAnimationImage.imageHint}
+            priority
           />}
         </div>
       </ContainerScroll>
