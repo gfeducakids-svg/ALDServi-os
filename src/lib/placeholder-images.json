@@ -79,64 +79,154 @@
       "imageHint": "app dashboard"
     },
     {
+      "id": "work-cardapio-digital-interativo-1",
+      "description": "Example of an interactive digital menu.",
+      "imageUrl": "https://i.imgur.com/vfxYDc6.jpeg",
+      "imageHint": "interactive menu"
+    },
+    {
+      "id": "work-cardapio-digital-interativo-2",
+      "description": "Example of an interactive digital menu.",
+      "imageUrl": "https://i.imgur.com/MQPO1cT.jpeg",
+      "imageHint": "digital menu"
+    },
+    {
+      "id": "work-cardapio-digital-interativo-3",
+      "description": "Example of an interactive digital menu.",
+      "imageUrl": "https://i.imgur.com/cWUnsVH.jpeg",
+      "imageHint": "restaurant menu"
+    },
+    {
+      "id": "work-feed-inteligente-templates-1",
+      "description": "Example of smart feed templates.",
+      "imageUrl": "https://i.imgur.com/avwKJZL.png",
+      "imageHint": "feed templates"
+    },
+    {
+      "id": "work-feed-inteligente-templates-2",
+      "description": "Example of smart feed templates.",
+      "imageUrl": "https://i.imgur.com/BJMZGJ0.png",
+      "imageHint": "social media"
+    },
+    {
+      "id": "work-feed-inteligente-templates-3",
+      "description": "Example of smart feed templates.",
+      "imageUrl": "https://i.imgur.com/xpW8q9c.png",
+      "imageHint": "instagram post"
+    },
+    {
+      "id": "work-feed-inteligente-templates-4",
+      "description": "Example of smart feed templates.",
+      "imageUrl": "https://i.imgur.com/FhUem3x.png",
+      "imageHint": "canva templates"
+    },
+    {
+      "id": "work-ensaio-fashion-digital-1",
+      "description": "Example of a digital fashion shoot.",
+      "imageUrl": "https://i.imgur.com/j9U44xv.png",
+      "imageHint": "digital fashion"
+    },
+    {
+      "id": "work-ensaio-fashion-digital-2",
+      "description": "Example of a digital fashion shoot.",
+      "imageUrl": "https://i.imgur.com/mCn8yyF.png",
+      "imageHint": "virtual model"
+    },
+    {
+      "id": "work-ensaio-fashion-digital-3",
+      "description": "Example of a digital fashion shoot.",
+      "imageUrl": "https://i.imgur.com/DrjmQ66.png",
+      "imageHint": "ai fashion"
+    },
+    {
+      "id": "work-ensaio-fashion-digital-4",
+      "description": "Example of a digital fashion shoot.",
+      "imageUrl": "https://i.imgur.com/2JRkFns.png",
+      "imageHint": "clothing showcase"
+    },
+    {
+      "id": "work-ensaio-fashion-digital-5",
+      "description": "Example of a digital fashion shoot.",
+      "imageUrl": "https://i.imgur.com/HhtURww.png",
+      "imageHint": "virtual photoshoot"
+    },
+    {
+      "id": "work-fotografia-ia-1",
+      "description": "Example of AI-enhanced photography.",
+      "imageUrl": "https://i.imgur.com/c8DaWQJ.jpeg",
+      "imageHint": "ai photography"
+    },
+    {
+      "id": "work-fotografia-ia-2",
+      "description": "Example of AI-enhanced photography.",
+      "imageUrl": "https://i.imgur.com/Jqfwakl.jpeg",
+      "imageHint": "image enhancement"
+    },
+    {
+      "id": "work-fotografia-ia-3",
+      "description": "Example of AI-enhanced photography.",
+      "imageUrl": "https://i.imgur.com/DYMyI02.jpeg",
+      "imageHint": "photo editing"
+    },
+    {
+      "id": "work-fotografia-ia-4",
+      "description": "Example of AI-enhanced photography.",
+      "imageUrl": "https://i.imgur.com/K9escMg.jpeg",
+      "imageHint": "ai image"
+    },
+    {
+      "id": "work-fotografia-ia-5",
+      "description": "Example of AI-enhanced photography.",
+      "imageUrl": "https://i.imgur.com/PjesydU.jpeg",
+      "imageHint": "professional photo"
+    },
+    {
+      "id": "work-identidade-visual-completa-1",
+      "description": "Example of a complete visual identity.",
+      "imageUrl": "https://i.imgur.com/8ABkVhO.jpeg",
+      "imageHint": "visual identity"
+    },
+    {
+      "id": "work-identidade-visual-completa-2",
+      "description": "Example of a complete visual identity.",
+      "imageUrl": "https://i.imgur.com/lK9xgZy.jpeg",
+      "imageHint": "branding design"
+    },
+    {
+      "id": "work-identidade-visual-completa-3",
+      "description": "Example of a complete visual identity.",
+      "imageUrl": "https://i.imgur.com/GAOC5GF.jpeg",
+      "imageHint": "logo design"
+    },
+    {
+      "id": "work-identidade-visual-completa-4",
+      "description": "Example of a complete visual identity.",
+      "imageUrl": "https://i.imgur.com/miYN1Rj.jpeg",
+      "imageHint": "brand guide"
+    },
+    {
+      "id": "work-identidade-visual-completa-5",
+      "description": "Example of a complete visual identity.",
+      "imageUrl": "https://i.imgur.com/WG9WUcc.jpeg",
+      "imageHint": "corporate branding"
+    },
+    {
       "id": "work-site-profissional-express-1",
       "description": "Example work for a professional website.",
-      "imageUrl": "https://images.unsplash.com/photo-1583932692875-a42450d50acf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3ZWJzaXRlJTIwcG9ydGZvbGlvfGVufDB8fHx8MTc2MTIyMjgyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://i.imgur.com/eBne8yY.png",
       "imageHint": "website portfolio"
     },
     {
       "id": "work-site-profissional-express-2",
       "description": "Another example for a professional website.",
-      "imageUrl": "https://images.unsplash.com/photo-1547658719-da2b51169166?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3ZWIlMjBkZXNpZ258ZW58MHx8fHwxNzYxMTY1MjE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://i.imgur.com/qL3gAAs.png",
       "imageHint": "web design"
     },
     {
       "id": "work-site-profissional-express-3",
       "description": "Third example for a professional website.",
-      "imageUrl": "https://images.unsplash.com/photo-1621944192380-808416c390e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwb3J0Zm9saW8lMjBleGFtcGxlfGVufDB8fHx8MTc2MTI3NTUxNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://i.imgur.com/XqT1pZw.png",
       "imageHint": "portfolio example"
-    },
-    {
-      "id": "work-identidade-visual-completa-1",
-      "description": "Example of a complete visual identity.",
-      "imageUrl": "https://images.unsplash.com/photo-1753723880818-843238aa129f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxicmFuZGluZyUyMGV4YW1wbGV8ZW58MHx8fHwxNzYxMjc1NTE0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "branding example"
-    },
-    {
-      "id": "work-identidade-visual-completa-2",
-      "description": "Another example of a complete visual identity.",
-      "imageUrl": "https://images.unsplash.com/photo-1655213675468-19558613ff75?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxsb2dvJTIwZGVzaWdufGVufDB8fHx8MTc2MTI1NzYxOXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "logo design"
-    },
-    {
-      "id": "work-banner-all-links-pro-1",
-      "description": "Example of a professional all-links banner.",
-      "imageUrl": "https://images.unsplash.com/photo-1635144534291-61cbbf740373?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxsaW5rcyUyMGJhbm5lcnxlbnwwfHx8fDE3NjEyNzU2NDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "links banner"
-    },
-    {
-      "id": "work-fotografia-ia-1",
-      "description": "Example of AI-enhanced photography.",
-      "imageUrl": "https://images.unsplash.com/photo-1668676016487-ee8c6f6cb077?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxBSSUyMHBob3RvZ3JhcGh5fGVufDB8fHx8MTc2MTI3NTY0NHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "AI photography"
-    },
-    {
-      "id": "work-ensaio-fashion-digital-1",
-      "description": "Example of a digital fashion shoot.",
-      "imageUrl": "https://images.unsplash.com/photo-1627889701110-cc04941c8208?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkaWdpdGFsJTIwZmFzaGlvbnxlbnwwfHx8fDE3NjEyNzU2NDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "digital fashion"
-    },
-    {
-      "id": "work-feed-inteligente-templates-1",
-      "description": "Example of smart feed templates.",
-      "imageUrl": "https://picsum.photos/seed/work-feed-1/600/600",
-      "imageHint": "feed templates"
-    },
-    {
-      "id": "work-cardapio-digital-interativo-1",
-      "description": "Example of an interactive digital menu.",
-      "imageUrl": "https://images.unsplash.com/photo-1711027295044-e1c74a2bd4e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtZW51JTIwZGVzaWdufGVufDB8fHx8MTc2MTE4OTc2MXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "menu design"
     }
   ]
 }
