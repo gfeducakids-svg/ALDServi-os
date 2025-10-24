@@ -5,8 +5,8 @@ import { Footer } from '@/components/footer';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Golden Era Services',
-  description: 'Vivencie o Luxo Atemporal. Descubra nossos serviços exclusivos projetados para o conhecedor moderno.',
+  title: 'ALD - Presença Digital Inteligente',
+  description: 'Sua evolução digital começa aqui. Descubra nossos serviços exclusivos projetados para o empreendedor moderno.',
 };
 
 export default function RootLayout({

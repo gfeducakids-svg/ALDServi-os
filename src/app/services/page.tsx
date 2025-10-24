@@ -3,7 +3,7 @@ import { ServiceCard } from '@/components/service-card';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Nossos Serviços | Golden Era Services',
+  title: 'Nossos Serviços | ALD - Presença Digital Inteligente',
   description: 'Explore nossa lista selecionada de serviços de luxo para cuidados e relaxamento.',
 };
 

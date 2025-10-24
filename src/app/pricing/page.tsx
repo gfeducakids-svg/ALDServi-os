@@ -2,7 +2,7 @@ import { Pricing, PricingPlan } from "@/components/pricing";
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Preços | Golden Era Services',
+  title: 'Preços | ALD - Presença Digital Inteligente',
   description: 'Escolha um plano que se ajuste às suas necessidades e orçamento.',
 };
 

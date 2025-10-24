@@ -8,7 +8,7 @@ export function Header() {
       <div className="container flex h-14 max-w-screen-2xl items-center">
         <Link href="/" className="mr-6 flex items-center space-x-2">
           <Sparkles className="h-6 w-6 text-primary" />
-          <span className="font-bold font-headline inline-block text-lg">Golden Era Services</span>
+          <span className="font-bold font-headline inline-block text-lg">ALD - Presença Digital Inteligente</span>
         </Link>
         <nav className="flex items-center gap-4 text-sm lg:gap-6">
           <Link href="/services" className="transition-colors hover:text-foreground/80 text-foreground/60">
