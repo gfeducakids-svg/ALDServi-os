@@ -21,7 +21,6 @@ export function Header() {
             width={100}
             height={40}
             className="h-auto w-auto"
-            style={{ filter: 'invert(1)' }}
           />
         </Link>
         <nav className="hidden items-center gap-4 text-sm lg:flex lg:gap-6">
@@ -34,16 +33,13 @@ export function Header() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start">
               <DropdownMenuItem asChild>
-                <Link href="/services">Serviços</Link>
+                <Link href="/#servicos">Serviços</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
-                <Link href="/pricing">Combos</Link>
+                <Link href="/#combos">Combos</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
-                <Link href="/book">Fale conosco</Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href="/faq">FAQ</Link>
+                <Link href="/#fale-conosco">Fale conosco</Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -59,16 +55,13 @@ export function Header() {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                 <DropdownMenuItem asChild>
-                    <Link href="/services">Serviços</Link>
+                    <Link href="/#servicos">Serviços</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                    <Link href="/pricing">Combos</Link>
+                    <Link href="/#combos">Combos</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                    <Link href="/book">Fale conosco</Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href="/faq">FAQ</Link>
+                    <Link href="/#fale-conosco">Fale conosco</Link>
                 </DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>

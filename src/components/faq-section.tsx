@@ -4,12 +4,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
-import type { Metadata } from 'next';
-
-export const metadata: Metadata = {
-  title: 'FAQ | ALD - Presença Digital Inteligente',
-  description: 'Respostas para as objeções e dúvidas mais comuns sobre nossos serviços.',
-};
 
 const faqItems = [
     {
@@ -34,25 +28,23 @@ const faqItems = [
     }
 ];
 
-export default function FAQPage() {
+export function FAQSection() {
   return (
-    <div className="container py-12 md:py-16">
-      <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-12">
-            <h1 className="font-headline text-4xl md:text-5xl text-primary">Dúvidas Comuns</h1>
-            <p className="mt-2 text-lg text-muted-foreground">Respostas para as objeções mais frequentes.</p>
-        </div>
-        <Accordion type="single" collapsible className="w-full">
-            {faqItems.map((item, index) => (
-                <AccordionItem key={index} value={`item-${index}`}>
-                    <AccordionTrigger className="text-lg text-left hover:no-underline">{item.question}</AccordionTrigger>
-                    <AccordionContent className="text-base text-muted-foreground">
-                        {item.answer}
-                    </AccordionContent>
-                </AccordionItem>
-            ))}
-        </Accordion>
+    <div className="max-w-3xl mx-auto">
+      <div className="text-center mb-12">
+          <h2 className="font-headline text-3xl md:text-4xl text-primary">Dúvidas Comuns</h2>
+          <p className="mt-2 text-lg text-muted-foreground">Respostas para as objeções mais frequentes.</p>
       </div>
+      <Accordion type="single" collapsible className="w-full">
+          {faqItems.map((item, index) => (
+              <AccordionItem key={index} value={`item-${index}`}>
+                  <AccordionTrigger className="text-lg text-left hover:no-underline">{item.question}</AccordionTrigger>
+                  <AccordionContent className="text-base text-muted-foreground">
+                      {item.answer}
+                  </AccordionContent>
+              </AccordionItem>
+          ))}
+      </Accordion>
     </div>
   )
 }
