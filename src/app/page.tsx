@@ -73,7 +73,7 @@ export default function Home() {
       <ContainerScroll
         titleComponent={
           <>
-            <h1 className="text-6xl md:text-8xl lg:text-9xl relative z-10 p-2 leading-tight uppercase font-headline">
+            <h1 className="text-6xl md:text-8xl relative z-10 p-2 leading-tight uppercase font-headline">
               <TextShimmer className="text-white [--base-gradient-color:theme(colors.primary)]">
                 ALD Presença Digital Inteligente
               </TextShimmer>
@@ -171,7 +171,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="container flex flex-col gap-16 md:gap-24 py-16 md:py-24">
+      <div className="container flex flex-col gap-12 md:gap-16 py-12 md:py-16">
         {/* Featured Services Section */}
         <section id="servicos">
           <div className="text-center mb-12">
