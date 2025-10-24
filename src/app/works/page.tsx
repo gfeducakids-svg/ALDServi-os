@@ -22,6 +22,7 @@ const excludedServiceIds = [
   'scripts-de-vendas',
   'mapa-cliente-ideal',
   'google-meu-negocio-pro',
+  'banner-all-links-pro',
 ];
 
 export default function WorksPage() {
