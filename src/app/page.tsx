@@ -1,10 +1,7 @@
 import Image from 'next/image';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ServiceCard } from '@/components/service-card';
 import { services } from '@/lib/data';
-import { RecommendationTool } from '@/components/recommendation-tool';
 import { ContainerScroll } from '@/components/ui/container-scroll-animation';
 
 export default function Home() {
@@ -54,22 +51,6 @@ export default function Home() {
             ))}
           </div>
         </section>
-
-        {/* AI Recommendation Section */}
-        <section>
-          <RecommendationTool />
-        </section>
-
-        {/* Closing Section */}
-        <section className="text-center">
-            <h2 className="font-headline text-3xl md:text-4xl">Entre em uma Era de Ouro</h2>
-            <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-              Sua jornada em direção ao estilo impecável e relaxamento começa aqui. Reserve sua experiência exclusiva hoje.
-            </p>
-            <Button size="lg" className="mt-8" asChild>
-              <Link href="/book">Reserve Seu Horário</Link>
-            </Button>
-          </section>
       </div>
     </div>
   );
