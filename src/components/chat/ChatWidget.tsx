@@ -3,11 +3,12 @@ import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { MessageSquare, X, Send, Loader2, CheckCircle, Bot, MessageCircle } from 'lucide-react';
+import { MessageSquare, X, Send, Loader2, CheckCircle, Bot, MessageCircle, Mic, Keyboard } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { chat } from '@/ai/flows/chat-flow';
 import Link from 'next/link';
+import { AIVoiceInput } from '@/components/ui/ai-voice-input';
 
 type Message = {
   role: 'user' | 'model';
@@ -22,6 +23,7 @@ export function ChatWidget() {
   const [isLoading, setIsLoading] = useState(false);
   const [connectionStatus, setConnectionStatus] = useState<'connecting' | 'connected' | 'ready'>('connecting');
   const [peopleCount, setPeopleCount] = useState(1);
+  const [inputMode, setInputMode] = useState<'text' | 'voice'>('text');
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -52,13 +54,16 @@ export function ChatWidget() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isLoading]);
 
-  const handleSendMessage = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!input.trim()) return;
-    const userMessage: Message = { role: 'user', content: input };
+  const handleSendMessage = async (e?: React.FormEvent, messageContent?: string) => {
+    if(e) e.preventDefault();
+    const content = messageContent || input;
+    if (!content.trim()) return;
+
+    const userMessage: Message = { role: 'user', content };
     setMessages((prev) => [...prev, userMessage]);
     setInput('');
     setIsLoading(true);
+    
     try {
         const historyForApi = [...messages, userMessage].map(msg => ({
             role: msg.role,
@@ -85,11 +90,20 @@ export function ChatWidget() {
     setIsOpen(false);
     setIsChatOpen(true);
   }
+  
+  const handleAudioStop = async (audioBlob: Blob) => {
+    setIsLoading(true);
+    // Here you would typically send the audio to a speech-to-text API
+    // For this example, we'll just simulate a transcription
+    console.log("Audio blob received:", audioBlob);
+    
+    // Simulating API call and transcription
+    setTimeout(() => {
+        const simulatedTranscription = "Isso é um teste de transcrição de áudio.";
+        handleSendMessage(undefined, simulatedTranscription);
+    }, 2000);
+  };
 
-  const closeAll = () => {
-    setIsOpen(false);
-    setIsChatOpen(false);
-  }
 
   return (
     <>
@@ -200,18 +214,34 @@ export function ChatWidget() {
             )}
           </CardContent>
           <div className="p-4 border-t">
-            <form onSubmit={handleSendMessage} className="flex items-center gap-2">
-              <Input
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder="Digite sua mensagem..."
-                className="flex-1"
-                disabled={isLoading || connectionStatus !== 'ready'}
-              />
-              <Button type="submit" size="icon" disabled={isLoading || connectionStatus !== 'ready' || !input.trim()}>
-                <Send className="h-5 w-5" />
-              </Button>
-            </form>
+             {inputMode === 'text' ? (
+              <form onSubmit={handleSendMessage} className="flex items-center gap-2">
+                <Button type="button" size="icon" variant="ghost" onClick={() => setInputMode('voice')}>
+                  <Mic className="h-5 w-5" />
+                </Button>
+                <Input
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder="Digite sua mensagem..."
+                  className="flex-1"
+                  disabled={isLoading || connectionStatus !== 'ready'}
+                />
+                <Button type="submit" size="icon" disabled={isLoading || connectionStatus !== 'ready' || !input.trim()}>
+                  <Send className="h-5 w-5" />
+                </Button>
+              </form>
+            ) : (
+              <div className="flex items-center gap-2">
+                <Button type="button" size="icon" variant="ghost" onClick={() => setInputMode('text')}>
+                  <Keyboard className="h-5 w-5" />
+                </Button>
+                <AIVoiceInput 
+                    onStop={handleAudioStop}
+                    onStart={() => console.log('Recording started from widget')}
+                    className="w-full"
+                />
+              </div>
+            )}
           </div>
         </Card>
       </div>
