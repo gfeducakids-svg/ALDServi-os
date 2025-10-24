@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-background",
+      "description": "A stylish, vintage barbershop interior.",
+      "imageUrl": "https://images.unsplash.com/photo-1628274459813-74bc7e2c53b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx2aW50YWdlJTIwYmFyYmVyc2hvcHxlbnwwfHx8fDE3NjEyNjg0MTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "vintage barbershop"
+    },
+    {
+      "id": "service1",
+      "description": "A classic men's haircut in progress.",
+      "imageUrl": "https://images.unsplash.com/photo-1715446998758-32f2f2fee33b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtZW4lMjdzJTIwaGFpcmN1dHxlbnwwfHx8fDE3NjEyNjg0MTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "men's haircut"
+    },
+    {
+      "id": "service2",
+      "description": "A close-up of a straight razor shave.",
+      "imageUrl": "https://images.unsplash.com/photo-1760722974663-c0b25c0c6aff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxob3QlMjB0b3dlbHxlbnwwfHx8fDE3NjEyMjg2ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hot towel"
+    },
+    {
+      "id": "service3",
+      "description": "A fully groomed man looking sharp.",
+      "imageUrl": "https://images.unsplash.com/photo-1625845840157-3ba51b994354?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkYXBwZXIlMjBtYW58ZW58MHx8fHwxNzYxMjY4NDE5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dapper man"
+    },
+    {
+      "id": "service4",
+      "description": "A well-maintained beard.",
+      "imageUrl": "https://images.unsplash.com/photo-1643898804248-1239ef388ee9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3R5bGVkJTIwYmVhcmR8ZW58MHx8fHwxNzYxMjY4NDE5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "styled beard"
+    },
+    {
+      "id": "service5",
+      "description": "A relaxing facial treatment.",
+      "imageUrl": "https://images.unsplash.com/photo-1713824096348-c1956e6da321?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmYWNpYWwlMjB0cmVhdG1lbnR8ZW58MHx8fHwxNzYxMjMwNDkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "facial treatment"
+    },
+    {
+      "id": "service6",
+      "description": "Luxury grooming products on a shelf.",
+      "imageUrl": "https://images.unsplash.com/photo-1710378439817-6159c79bda03?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxncm9vbWluZyUyMHByb2R1Y3RzfGVufDB8fHx8MTc2MTI2ODQxOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "grooming products"
+    },
+    {
+      "id": "login-background",
+      "description": "Abstract gold and black pattern.",
+      "imageUrl": "https://images.unsplash.com/photo-1594896733292-9a77b5809c63?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxnb2xkJTIwcGF0dGVybnxlbnwwfHx8fDE3NjEyNjg0MTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gold pattern"
+    }
+  ]
 }
